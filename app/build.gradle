@@ -47,7 +47,8 @@ dependencies {
     implementation "androidx.media3:media3-exoplayer:1.4.1"
     implementation "androidx.media3:media3-ui:1.4.1"
 
-    implementation "io.ktor:ktor-server-core:2.3.11"
-    implementation "io.ktor:ktor-server-cio:2.3.11"
+    // 修正了 Ktor 依赖后缀，确保能正确下载 JVM 引擎
+    implementation "io.ktor:ktor-server-core-jvm:2.3.11"
+    implementation "io.ktor:ktor-server-cio-jvm:2.3.11"
     implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3"
 }
