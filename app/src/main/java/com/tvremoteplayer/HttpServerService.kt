@@ -5,20 +5,22 @@ import android.content.Intent
 import android.os.IBinder
 import io.ktor.server.application.*
 import io.ktor.server.cio.CIO
-import io.ktor.server.engine.*
+import io.ktor.server.engine.EmbeddedServer
+import io.ktor.server.engine.embeddedServer
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
 
 class HttpServerService : Service() {
+    // 使用具体的类型避免泛型报错
     private var server: EmbeddedServer<*, *>? = null
 
-    companion object {
-        var playerCommandSink: PlayerCommandSink? = null
+    companion object { 
+        var playerCommandSink: PlayerCommandSink? = null 
     }
 
-    override fun onCreate() {
+    override fun onCreate() { 
         super.onCreate()
-        startServer()
+        startServer() 
     }
 
     private fun startServer() {
@@ -72,9 +74,9 @@ function cmd(action){
         }.start(wait = false)
     }
 
-    override fun onDestroy() {
+    override fun onDestroy() { 
         server?.stop()
-        super.onDestroy()
+        super.onDestroy() 
     }
 
     override fun onBind(intent: Intent?): IBinder? = null
